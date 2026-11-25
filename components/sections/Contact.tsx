@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { EMAIL, SERVICES, SOCIALS } from "@/lib/data";
+import { EMAIL, RESUME, SERVICES, SOCIALS } from "@/lib/data";
 import { SectionLabel, RevealLines, Line, Rise } from "@/components/ui/Split";
 import Magnetic from "@/components/ui/Magnetic";
 
@@ -90,6 +90,26 @@ export default function Contact() {
           <span className="text-[10px] uppercase tracking-[0.25em] text-ink/75">
             Usually replies within 24h — Hamilton, Ontario, working anywhere
           </span>
+          {/*
+            Two kinds of visitor end up here: someone with a project, and
+            someone with a position to fill. The services below answer the
+            first; this line, and the résumé beside it, answer the second.
+          */}
+          <p className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[10px] uppercase tracking-[0.25em] text-ink">
+            <span>Open to full-time developer roles</span>
+            <span aria-hidden="true" className="text-ember">/</span>
+            <a
+              href={RESUME}
+              target="_blank"
+              rel="noreferrer"
+              data-cursor="PDF"
+              className="tap group relative text-ember transition-colors hover:text-ink"
+            >
+              Resume (PDF) <span aria-hidden="true">↗</span>
+              <span className="sr-only"> — opens in a new tab</span>
+              <span className="absolute -bottom-1 left-0 block h-px w-0 bg-ember transition-all duration-300 group-hover:w-full" />
+            </a>
+          </p>
           {/*
             What I will actually take on, said plainly. Someone deciding
             whether to email a stranger should not have to infer it from four

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Nikola Anastasijević — Software Developer in Hamilton, Ontario.";
+export const alt = "Nikola Anastasijević — Full-Stack Developer in Hamilton, Ontario.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -123,7 +123,7 @@ export default function OpengraphImage() {
               letterSpacing: "0.3em",
             }}
           >
-            SOFTWARE DEVELOPER — HAMILTON, ONTARIO
+            FULL-STACK DEVELOPER — HAMILTON, ONTARIO
           </div>
         </div>
       </div>

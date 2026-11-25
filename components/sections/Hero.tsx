@@ -40,12 +40,12 @@ export default function Hero() {
         transition={{ duration: 0.8, delay: 0.15 }}
       >
         <span>
-          SOFTWARE DEVELOPER
+          FULL-STACK DEVELOPER
           <br />
           HAMILTON, ONTARIO
         </span>
         <span className="hidden text-right sm:block">
-          CO-OP @ MPBSDP
+          JUNIOR TECHNICAL ANALYST @ MPBSDP
           <br />
           MOHAWK / SOFTWARE DEVELOPMENT
         </span>
@@ -59,9 +59,11 @@ export default function Hero() {
           ANASTASIJEVIĆ
         </span>
         <span className="mt-5 block font-serif text-2xl italic leading-tight text-ink [text-shadow:0_2px_18px_rgba(8,7,11,1)] sm:text-3xl md:text-4xl lg:text-5xl">
-          <span>software developer</span>
+          <span>full-stack developer</span>
           <span className="mx-2 text-ember">/</span>
-          <span className="text-ember">end-to-end builder</span>
+          {/* one unit: "full-stack" made the line long enough to wrap on a
+              phone, and it should break before the phrase, not inside it */}
+          <span className="whitespace-nowrap text-ember">end-to-end builder</span>
         </span>
       </h1>
 
@@ -88,7 +90,7 @@ export default function Hero() {
           </button>
         </span>
         <span className="hidden text-right uppercase tracking-[0.24em] sm:block">
-          WEB / MOBILE / DATA / 3D
+          .NET / ANGULAR / REACT / AZURE / 3D
           <br />
           <span className="text-ember">DESIGN THROUGH DEPLOYMENT</span>
         </span>

@@ -28,23 +28,23 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: "/" },
-  title: "Nikola Anastasijević — Software Developer in Hamilton",
+  title: "Nikola Anastasijević — Full-Stack Developer in Hamilton",
   description:
-    "Nikola Anastasijević is a software developer in Hamilton, Ontario building full-stack products across maps, automotive, finance, live trading data, and immersive 3D web experiences.",
+    "Nikola Anastasijević is a full-stack developer in Hamilton, Ontario, working in .NET, Angular, React and Azure on enterprise government software and building products across maps, automotive, finance, live trading data, and immersive 3D web experiences.",
   openGraph: {
     url: "/",
     siteName: "Nikola Anastasijević",
-    title: "Nikola Anastasijević — Software Developer",
+    title: "Nikola Anastasijević — Full-Stack Developer",
     description:
-      "Full-stack products, mobile apps, and 3D web experiences built in Hamilton, Ontario.",
+      "Full-stack development in .NET, Angular, React and Azure — plus products, mobile apps, and 3D web experiences built in Hamilton, Ontario.",
     type: "website",
     locale: "en_CA",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nikola Anastasijević — Software Developer",
+    title: "Nikola Anastasijević — Full-Stack Developer",
     description:
-      "Full-stack products, mobile apps, and 3D web experiences built in Hamilton, Ontario.",
+      "Full-stack development in .NET, Angular, React and Azure — plus products, mobile apps, and 3D web experiences built in Hamilton, Ontario.",
   },
 };
 

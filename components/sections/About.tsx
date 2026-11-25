@@ -7,8 +7,16 @@ import { RevealLines, Line, Rise, SectionLabel } from "@/components/ui/Split";
 import { calmMode } from "@/lib/calm";
 import GitHubLive from "@/components/GitHubLive";
 import PortraitReveal from "@/components/PortraitReveal";
+import { SKILLS } from "@/lib/data";
 
 gsap.registerPlugin(ScrollTrigger);
+
+/*
+  Counted, not typed. This stat said 9 while the language row held nine, and
+  the day the row gained PowerShell the two would have disagreed in front of
+  anyone who bothered to count.
+*/
+const LANGUAGES = SKILLS.find((g) => g.label === "LANGUAGE")?.items.length ?? 0;
 
 function Stat({ value, suffix, label }: { value: number; suffix: string; label: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -91,12 +99,23 @@ export default function About() {
             does that job instead.
           */}
           <Line className="mt-8 max-w-[62ch] font-mono text-sm font-normal normal-case leading-relaxed tracking-normal text-dim lg:text-base">
-            I&rsquo;m Nikola — a software developer in Hamilton, studying at
-            Mohawk and working a co-op at MPBSDP. My own work is where it gets
-            personal: a map that uncovers as I drive, software for every dollar
-            spent on my cars, a rental flow with real bookings, and a bot
-            reading live markets. I like owning the whole build — interface,
-            data, and launch.
+            I&rsquo;m Nikola — a full-stack developer in Hamilton, studying at
+            Mohawk and working as a Junior Technical Analyst at MPBSDP, where I
+            carry a full-time story load on an enterprise Angular and .NET
+            application on Azure. My own work is where it gets personal: a map
+            that uncovers as I drive, software for every dollar spent on my
+            cars, a rental flow with real bookings, and a bot reading live
+            markets. I like owning the whole build — interface, data, and
+            launch.
+          </Line>
+          {/*
+            Said outright, for the reader who came with a job rather than a
+            project. The freelance offer is everywhere else on the page; this
+            is the one sentence that tells a hiring manager the door is open.
+          */}
+          <Line className="mt-5 max-w-[62ch] font-mono text-sm font-normal normal-case leading-relaxed tracking-normal text-ink lg:text-base">
+            <span className="text-ember">Open to full-time developer roles</span>{" "}
+            — and still taking on freelance builds.
           </Line>
         </RevealLines>
 
@@ -121,7 +140,8 @@ export default function About() {
           <Rise delay={0.25} className="flex flex-col gap-3 font-mono text-xs leading-relaxed tracking-wide text-dim">
             {[
               ["BASE", "Hamilton, Ontario"],
-              ["NOW", "MPBSDP + Mohawk"],
+              ["NOW", "MPBSDP + Mohawk + freelance"],
+              ["OPEN TO", "Full-time developer roles"],
               ["OBSESSIONS", "Cars, maps, useful software"],
               ["RANGE", "Minimal interfaces to 3D worlds"],
             ].map(([k, v]) => (
@@ -136,7 +156,7 @@ export default function About() {
 
       <div className="mt-28 grid grid-cols-2 gap-8 md:grid-cols-4">
         <Stat value={4} suffix="+" label="3D web worlds" />
-        <Stat value={9} suffix="" label="Languages in the toolbox" />
+        <Stat value={LANGUAGES} suffix="" label="Languages in the toolbox" />
         <Stat value={2} suffix="" label="FlyBy platforms" />
         <Stat value={1} suffix="" label="Bot reading live markets" />
       </div>

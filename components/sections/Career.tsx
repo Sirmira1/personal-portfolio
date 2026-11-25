@@ -21,7 +21,7 @@ export default function Career() {
           className="absolute left-0 top-0 hidden h-full w-px bg-gradient-to-b from-ember/60 via-ink/15 to-transparent md:block"
         />
         {CAREER.map((entry, i) => (
-          <li key={entry.period}>
+          <li key={`${entry.period}-${entry.role}`}>
             <Rise delay={i * 0.05}>
               <div className="group grid gap-3 border-t border-line py-12 transition-transform duration-500 hover:translate-x-3 md:grid-cols-[200px_1fr_1fr] md:gap-10 md:pl-10">
                 <span className="font-mono text-xs tracking-[0.25em] text-ember">
@@ -35,9 +35,29 @@ export default function Career() {
                     {entry.place}
                   </span>
                 </div>
-                <p className="max-w-md font-mono text-sm leading-relaxed text-dim transition-colors duration-500 group-hover:text-ink/90">
-                  {entry.note}
-                </p>
+                {/*
+                  A list where the work is a list. The ministry term is four
+                  separate pieces of work, and run together as one paragraph
+                  the tool that saved the team half an hour a story read as a
+                  subordinate clause.
+                */}
+                {Array.isArray(entry.note) ? (
+                  <ul
+                    role="list"
+                    className="flex max-w-md flex-col gap-3 font-mono text-sm leading-relaxed text-dim transition-colors duration-500 group-hover:text-ink/90"
+                  >
+                    {entry.note.map((point) => (
+                      <li key={point} className="grid grid-cols-[auto_1fr] gap-3">
+                        <span aria-hidden="true" className="text-ember">—</span>
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="max-w-md font-mono text-sm leading-relaxed text-dim transition-colors duration-500 group-hover:text-ink/90">
+                    {entry.note}
+                  </p>
+                )}
               </div>
             </Rise>
           </li>

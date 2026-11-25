@@ -202,8 +202,9 @@ export default function Terminal() {
         break;
       case "whoami":
         print([
-          { text: "Nikola Anastasijević — software developer, Hamilton, Ontario, Canada." },
-          { text: "Mohawk Software Development (Jan 2025—now) · co-op @ MPBSDP (May—Dec 2026+)." },
+          { text: "Nikola Anastasijević — full-stack developer, Hamilton, Ontario, Canada." },
+          { text: "Junior Technical Analyst @ MPBSDP (May 2026—now) · freelance web developer (2026—now)." },
+          { text: "Mohawk Software Development (Jan 2025—now). Open to full-time developer roles." },
           { text: "Builds around cars, maps, live data, payments, and interfaces with a point of view." },
           { text: "Current status: probably building. Possibly driving.", kind: "dim" },
         ]);
@@ -222,6 +223,9 @@ export default function Terminal() {
         if (p?.href) {
           print([{ text: `opening ${p.title.toLowerCase()}…`, kind: "ember" }]);
           window.open(p.href, "_blank", "noopener");
+        } else if (p) {
+          // a client build that runs in-house is a real project, not a typo
+          print([{ text: `${p.title.toLowerCase()} runs in-house — no public link to open`, kind: "dim" }]);
         } else {
           print([{ text: `unknown project '${arg}' — try 'projects'`, kind: "dim" }]);
         }

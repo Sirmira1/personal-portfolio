@@ -148,14 +148,23 @@ export default function Projects() {
           {PROJECTS.map((p, i) => {
             const isActive = hovered === i;
             const isDimmed = hovered !== null && !isActive;
+            /*
+              A project with nowhere to send you is not a link. Europort runs
+              in-house, and an <a> with no href is skipped by the keyboard —
+              which would leave its description, opened on focus, reachable
+              only by mouse. So the row becomes a focusable block instead: same
+              box, same drawer, nothing pretending to navigate. The cast is for
+              the props alone; both elements take every one passed here.
+            */
+            const Row = (p.href ? "a" : "div") as "a";
+            const rowProps = p.href
+              ? { href: p.href, target: "_blank", rel: "noreferrer", "data-cursor": "VISIT" }
+              : { tabIndex: 0, role: "group", "data-cursor": "PRIVATE", "aria-label": `${p.title}, client build with no public link` };
             return (
               <li key={p.index} className="border-t border-line last:border-b">
                 <Rise y={30} delay={i * 0.04}>
-                  <a
-                    href={p.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    data-cursor="VISIT"
+                  <Row
+                    {...rowProps}
                     className="group block py-8 outline-offset-[-4px] md:py-10"
                     data-project={i}
                     onFocus={() => setHovered(i)}
@@ -234,7 +243,7 @@ export default function Projects() {
                         </div>
                       </div>
                     </div>
-                  </a>
+                  </Row>
                 </Rise>
               </li>
             );
@@ -242,13 +251,13 @@ export default function Projects() {
         </ul>
 
         <Rise className="mt-10 text-right font-mono text-[10px] uppercase tracking-[0.3em] text-dim">
-          Everything above is live and clickable
+          Everything above is live — Europort runs in-house, so it has no public link
         </Rise>
 
         <div className="mt-28 border-t border-line pt-8 md:mt-36">
           <div className="mb-14 grid gap-4 md:grid-cols-[1fr_2fr] md:items-end">
             <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-ember">
-              Beyond the selected four
+              Beyond the selected work
             </span>
             {/*
               Set in the serif, not the display face. Syne draws its descenders
@@ -277,15 +286,27 @@ export default function Projects() {
                   <h3 className="font-display text-xl font-bold text-ink md:text-2xl">
                     {item.title}
                   </h3>
+                  {/* numbered on from the selected work, however long that list gets */}
                   <span className="shrink-0 font-mono text-[9px] uppercase tracking-[0.2em] text-ink/45">
-                    {String(i + 5).padStart(3, "0")}
+                    {String(i + PROJECTS.length + 1).padStart(3, "0")}
                   </span>
                 </div>
                 <p className="mt-4 max-w-lg font-mono text-sm leading-relaxed text-dim">
                   {item.detail}
                 </p>
-                <span className="mt-5 block font-mono text-[9px] uppercase tracking-[0.24em] text-ember/80">
+                <span className="mt-5 flex flex-wrap items-center justify-between gap-4 font-mono text-[9px] uppercase tracking-[0.24em] text-ember/80">
                   {item.tools}
+                  {/* an offer gets a way to take it up, right where it is made */}
+                  {item.cta && (
+                    <button
+                      type="button"
+                      onClick={() => window.dispatchEvent(new Event("open-contact"))}
+                      data-cursor="TALK"
+                      className="tap text-ink underline decoration-ember/40 underline-offset-4 transition-colors hover:text-ember hover:decoration-ember"
+                    >
+                      {item.cta} →
+                    </button>
+                  )}
                 </span>
               </Rise>
             ))}
@@ -347,7 +368,7 @@ export default function Projects() {
                 </div>
                 <div className="flex items-end justify-between">
                   <span className="font-display text-xl font-bold tracking-normal">{active.title}</span>
-                  <span>LIVE PREVIEW</span>
+                  <span>{active.href ? "LIVE PREVIEW" : "NO PUBLIC LINK"}</span>
                 </div>
               </div>
             </motion.div>

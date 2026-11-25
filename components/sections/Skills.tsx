@@ -5,7 +5,8 @@ import { SectionLabel, Rise } from "@/components/ui/Split";
 
 const MARQUEE = [
   "TYPESCRIPT", "JAVA", "PYTHON", "C#", "SWIFT", "PHP", "REACT",
-  "NEXT.JS", "REACT NATIVE", ".NET", "LARAVEL", "MYSQL", "UNITY", "SUPABASE",
+  "NEXT.JS", "REACT NATIVE", ".NET", "ANGULAR", "LARAVEL", "MYSQL", "SQL SERVER",
+  "AZURE", "DOCKER", "POWERSHELL", "UNITY", "SUPABASE",
 ];
 
 export default function Skills() {

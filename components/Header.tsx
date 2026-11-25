@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { calmChosen, toggleCalm } from "@/lib/calm";
+import { RESUME } from "@/lib/data";
 import Magnetic from "@/components/ui/Magnetic";
 
 const LINKS = [
@@ -80,7 +81,9 @@ export default function Header({ visible }: { visible: boolean }) {
         </nav>
 
         <div className="flex items-center gap-4 md:gap-6">
-          <span className="hidden whitespace-nowrap font-mono text-[10px] tracking-[0.2em] text-ink/70 xl:inline">
+          {/* from 1360 rather than xl: the résumé link took the room the clock
+              had at 1280, where the two ended up four pixels apart */}
+          <span className="hidden whitespace-nowrap font-mono text-[10px] tracking-[0.2em] text-ink/70 min-[1360px]:inline">
             HAMILTON&nbsp;<Clock />
           </span>
           <Magnetic strength={0.4}>
@@ -108,6 +111,26 @@ export default function Header({ visible }: { visible: boolean }) {
             >
               <span className="text-ember">/</span>&nbsp;CONSOLE
             </button>
+          </Magnetic>
+
+          {/*
+            The résumé, for the visitor who is hiring rather than commissioning.
+            It sits outside the section nav because that hides below lg, and a
+            recruiter on a phone is exactly who needs it — so like the button
+            beside it, it never hides. A real link to a real file: it opens in
+            a new tab, and the keyboard reaches it like any other link.
+          */}
+          <Magnetic strength={0.4}>
+            <a
+              href={RESUME}
+              target="_blank"
+              rel="noreferrer"
+              data-cursor="PDF"
+              className="tap group whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.2em] text-ink/85 transition-colors hover:text-ink md:tracking-[0.28em]"
+            >
+              Resume<span aria-hidden="true" className="ml-1 text-ember">↗</span>
+              <span className="sr-only"> (PDF, opens in a new tab)</span>
+            </a>
           </Magnetic>
 
           {/*

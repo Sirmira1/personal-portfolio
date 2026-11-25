@@ -66,12 +66,36 @@ export const PROJECTS: Project[] = [
     href: "https://project-garage-rose.vercel.app",
     image: "/img/Screenshot 2026-07-03 101118.png",
   },
+  /*
+    Client work. Marked CLIENT in the year slot rather than LIVE, because the
+    question a reader is asking of it is not whether it is finished but who it
+    was for.
+
+    No capture yet, so it falls back to the gradient preview the type already
+    supports — that is what `gradient` is for.
+  */
+  {
+    index: "005",
+    title: "EUROPORT",
+    year: "CLIENT",
+    role: "Client — Full-Stack Build",
+    tags: ["Client", "Inventory", "Full-stack"],
+    accent: "#9ad46a",
+    gradient: ["#142a08", "#9ad46a"],
+    description:
+      "An inventory management system for a family business. Staff use it every day to add, remove and track stock; the customer-facing catalogue is in progress.",
+    // no `href`: it runs in-house, for the business's own staff
+    // TODO: drop a capture in public/img/ and point `image` at it, e.g.
+    // image: "/img/europort.webp",
+  },
 ];
 
 export type MoreWorkItem = {
   title: string;
   detail: string;
   tools: string;
+  /** set on an item that is an offer rather than a build: it opens the form */
+  cta?: string;
 };
 
 export const MORE_WORK: MoreWorkItem[] = [
@@ -81,9 +105,10 @@ export const MORE_WORK: MoreWorkItem[] = [
     tools: "R3F / GLSL / GSAP",
   },
   {
-    title: "Local business websites",
-    detail: "Fast, practical sites for pizza shops, gyms, and other Hamilton-area businesses that need to work as well as they look.",
+    title: "Now taking on local business websites",
+    detail: "Open for new work: fast, practical sites for pizza shops, gyms, and other Hamilton-area businesses that need to work as well as they look.",
     tools: "NEXT.JS / WORDPRESS",
+    cta: "Ask about a site",
   },
   {
     title: "Finance planner",
@@ -107,7 +132,7 @@ export const SKILLS: SkillGroup[] = [
   {
     label: "LANGUAGE",
     note: "The grammar",
-    items: ["TypeScript", "JavaScript", "Java", "Python", "C#", "Swift", "PHP", "SQL", "HTML / CSS"],
+    items: ["TypeScript", "JavaScript", "Java", "Python", "C#", "Swift", "PHP", "SQL", "PowerShell", "HTML / CSS"],
   },
   {
     label: "FRAMEWORK",
@@ -117,7 +142,17 @@ export const SKILLS: SkillGroup[] = [
   {
     label: "DATA & CLOUD",
     note: "The engine room",
-    items: ["MySQL", "Supabase", "Azure DevOps", "Vercel", "Stripe", "Mapbox"],
+    items: ["SQL Server", "Oracle", "MySQL", "Supabase", "Power BI", "Data warehousing", "Azure", "Vercel", "Stripe", "Mapbox"],
+  },
+  {
+    label: "DEVOPS",
+    note: "The delivery line",
+    items: ["Azure DevOps", "Azure Pipelines (CI/CD)", "ARM templates", "Docker"],
+  },
+  {
+    label: "QA & DESIGN",
+    note: "The finish",
+    items: ["Manual & automated testing", "Figma", "WCAG accessibility"],
   },
   {
     label: "ALSO FLUENT IN",
@@ -130,15 +165,27 @@ export type CareerEntry = {
   period: string;
   role: string;
   place: string;
-  note: string;
+  /** a paragraph, or — where the work is a list of separate things — short points */
+  note: string | string[];
 };
 
 export const CAREER: CareerEntry[] = [
   {
-    period: "MAY 2026 — DEC 2026+",
-    role: "Co-op Developer",
+    period: "MAY 2026 — PRESENT",
+    role: "Junior Technical Analyst — Full-Stack Development",
     place: "Ministry of Public & Business Service Delivery & Procurement (MPBSDP)",
-    note: "Two consecutive co-op terms through at least December 2026, contributing inside a public-sector technology team and learning how software is built when reliability matters at scale.",
+    note: [
+      "A full-time user story load on HCMS, an enterprise Angular and .NET application on Azure — including modernizing legacy ASP.NET MVC modules to Angular.",
+      "Built a one-click PowerShell tool that launches the team's whole local test environment: two Visual Studio solutions, a VS Code workspace and the Azurite emulator. Adopted by the whole team; saves an estimated 20–30 minutes per user story.",
+      "Compared Oracle and SQL Server databases in SQL Server Management Studio and Oracle tooling, and documented every difference in a detailed Excel discrepancy report.",
+      "Co-op Student Lead: mentored three co-op students in .NET until they were delivering their own stories, and MC'd and helped plan a branch-wide meeting.",
+    ],
+  },
+  {
+    period: "2026 — PRESENT",
+    role: "Freelance Web Developer",
+    place: "Self-employed — Hamilton, Ontario",
+    note: "Built Europort, an inventory management system for a family business: staff add, remove and track stock daily. The customer-facing catalogue is in progress.",
   },
   {
     period: "JAN 2025 — NOW",
@@ -192,6 +239,9 @@ export const EXPERIMENTS: Experiment[] = [
   { index: "E—07", title: "APEX", medium: "Portfolio at racing pace — 3D garage", gradient: ["#2a0604", "#ff5c28"], image: "/img/lab-apex.webp" },
   { index: "E—08", title: "CASUAL", medium: "Design study — approachable modern", gradient: ["#231a02", "#ffb454"], href: "https://casual-design-five.vercel.app/", image: "/img/Screenshot 2026-07-03 100054.png" },
 ];
+
+/** The résumé in public/, linked from the header and the contact section. */
+export const RESUME = "/Nikola_Anastasijevic_Resume.pdf";
 
 /** What I take on, listed once: the contact section prints it, the form asks with it. */
 export const SERVICES = [
