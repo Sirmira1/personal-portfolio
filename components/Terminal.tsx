@@ -212,7 +212,7 @@ export default function Terminal() {
       case "ls":
         print(
           PROJECTS.map((p) => ({
-            text: `${p.index}  ${p.title.padEnd(16)} ${p.year.padEnd(12)} ${p.tags.join(", ")}`,
+            text: `${p.index}  ${p.title.padEnd(16)} ${p.year.padEnd(14)} ${p.tags.join(", ")}`,
           }))
         );
         print([{ text: "open <name> to visit", kind: "dim" }]);

@@ -8,6 +8,8 @@ export type Project = {
   /** two hues for the floating preview's animated gradient */
   gradient: [string, string];
   description: string;
+  /** one honest line under the description: a demo login, or a caveat */
+  note?: string;
   href?: string;
   /** screenshot shown in the floating cursor preview */
   image?: string;
@@ -19,52 +21,42 @@ export const PROJECTS: Project[] = [
     title: "LUSSO VELOCE",
     year: "LIVE",
     role: "Design & Development",
-    tags: ["Next.js", "Supabase", "Stripe"],
+    tags: ["Next.js", "Postgres / Supabase", "Stripe"],
     accent: "#ffb454",
     gradient: ["#3a2705", "#ffb454"],
     description:
-      "A luxury car rental platform with real inventory, booking data, availability, and Stripe payments. I designed and built the complete customer journey, from choosing a car to confirming a paid reservation.",
-    href: "https://lusso-veloce.vercel.app",
+      "An exotic car rental platform: real inventory, availability, bookings, and Stripe checkout, with Supabase handling auth and storage and an admin dashboard for running the fleet.",
+    note: "Try the demo login — Stripe runs in test mode, so nothing is charged",
+    href: "https://lusso.nikolaanastasijevic.com",
     image: "/img/Screenshot 2026-07-02 223147.png",
   },
   {
     index: "002",
     title: "FLYBY",
-    year: "IN PROGRESS",
+    year: "LIVE",
     role: "Design & Development",
-    tags: ["React Native", "Expo", "Mapbox"],
+    tags: ["Next.js", "Supabase", "Mapbox"],
     accent: "#6ea8ff",
     gradient: ["#0a1c3d", "#6ea8ff"],
     description:
-      "A web and mobile driving app where the map starts hidden and opens as you explore. It tracks live and top speed, city completion, destinations, and a global leaderboard across every drive.",
-    href: "https://fly-by-rosy.vercel.app",
+      "A car-enthusiast app: a build page for your car and a live Mapbox map of everywhere you have driven it, with trip logs, convoys for driving together, and TrackMath for the numbers. Runs on a self-hosted Supabase.",
+    note: "Hit “Try the demo” on the sign-in page — no account needed",
+    href: "https://car.nikolaanastasijevic.com",
     image: "/img/Screenshot 2026-07-03 143349.png",
   },
   {
     index: "003",
-    title: "TRADEBOT",
-    year: "TESTING",
+    title: "QUANTBOT",
+    year: "PAPER TRADING",
     role: "Engineering",
-    tags: ["Python", "OANDA API", "Next.js"],
+    tags: ["Python", "FastAPI", "OANDA"],
     accent: "#3fd2c7",
     gradient: ["#062c2a", "#3fd2c7"],
     description:
-      "An automated trading system that reads live gold-market data, evaluates strategies, and makes its own long or short decisions. A Next.js dashboard makes every signal and trade visible while I test it.",
-    href: "https://tradebot-beta.vercel.app",
+      "An automated research bot that trades on paper against live OANDA market data, running strategy variants side by side as A/B tests, with backups and alerts. The public dashboard shows a 24-hour-delayed snapshot.",
+    note: "Paper trading only — a research experiment with no proven edge",
+    href: "https://quant.nikolaanastasijevic.com",
     image: "/img/Screenshot 2026-07-03 135757.png",
-  },
-  {
-    index: "004",
-    title: "PROJECT GARAGE",
-    year: "LIVE",
-    role: "Design & Development",
-    tags: ["Next.js", "Database", "Expense Tracking"],
-    accent: "#ff5c28",
-    gradient: ["#3d1206", "#ff5c28"],
-    description:
-      "The app I wanted for my own cars: every modification, service, and dollar in one place, with horsepower, speed, and ownership totals that evolve as each build does.",
-    href: "https://project-garage-rose.vercel.app",
-    image: "/img/Screenshot 2026-07-03 101118.png",
   },
 ];
 

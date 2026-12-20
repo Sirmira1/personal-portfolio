@@ -137,8 +137,8 @@ export default function About() {
       <div className="mt-28 grid grid-cols-2 gap-8 md:grid-cols-4">
         <Stat value={4} suffix="+" label="3D web worlds" />
         <Stat value={9} suffix="" label="Languages in the toolbox" />
-        <Stat value={2} suffix="" label="FlyBy platforms" />
-        <Stat value={1} suffix="" label="Bot reading live markets" />
+        <Stat value={3} suffix="" label="Apps self-hosted at home" />
+        <Stat value={1} suffix="" label="Bot paper-trading live markets" />
       </div>
 
       <GitHubLive />

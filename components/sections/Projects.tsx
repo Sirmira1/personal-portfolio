@@ -6,6 +6,13 @@ import { MORE_WORK, PROJECTS } from "@/lib/data";
 import { world } from "@/lib/world";
 import { SectionLabel, Rise } from "@/components/ui/Split";
 
+const INFRASTRUCTURE: [string, string][] = [
+  ["HARDWARE", "Intel NUC, every app in Docker Compose"],
+  ["INGRESS", "Cloudflare Tunnel — no open ports"],
+  ["PUBLIC EDGE", "Hardened API gateway"],
+  ["ADMIN", "ZeroTier private network only"],
+];
+
 export default function Projects() {
   const [hovered, setHovered] = useState<number | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
@@ -171,17 +178,19 @@ export default function Projects() {
                       meta instead, which is the better arrangement at that
                       width regardless.
 
-                      Both sizes are set by TRADEBOT, the longest title with
-                      nowhere to wrap. It fills the phone row at 9.44vw on a
-                      360px screen, and the ceiling falls as the viewport
-                      narrows because the padding either side does not.
+                      Both sizes are set by QUANTBOT, the longest title with
+                      nowhere to wrap. At weight 800 it fills the phone row at
+                      9.2vw on a 360px screen (9vw still fits down to a 285px
+                      viewport), and the ceiling falls as the viewport narrows
+                      because the padding either side does not.
 
                       The desktop size is capped in pixels as well as vw
                       because this container stops growing at 1400px and a vw
                       does not: past about 1970px the type kept widening inside
                       a column that could not, so titles broke mid-word —
-                      TRADEB/OT, PROJE/CT GARAG/E — on any monitor wider than
-                      that. TRADEBOT stops fitting its 1205px track at 129.8px,
+                      TRADEB/OT, PROJE/CT GARAG/E, back when those were listed —
+                      on any monitor wider than that. QUANTBOT stops fitting
+                      its 1205px track at about 126px,
                       so the cap is 120 rather than 128: the extra headroom is
                       invisible at this size and covers the wider metrics of
                       the fallback face, which is what is on screen until Syne
@@ -218,9 +227,19 @@ export default function Projects() {
                     >
                       <div className="overflow-hidden">
                         <div className="flex flex-wrap items-start justify-between gap-4 pt-6 pl-[calc(2.5rem)] md:pl-[calc(3.5rem+2.5vw)]">
-                          <p className="max-w-md font-mono text-sm leading-relaxed text-ink/90">
-                            {p.description}
-                          </p>
+                          <div className="max-w-md">
+                            <p className="font-mono text-sm leading-relaxed text-ink/90">
+                              {p.description}
+                            </p>
+                            {p.note && (
+                              <p
+                                className="mt-3 font-mono text-[10px] uppercase leading-relaxed tracking-[0.2em]"
+                                style={{ color: p.accent }}
+                              >
+                                {p.note}
+                              </p>
+                            )}
+                          </div>
                           <span className="flex gap-2">
                             {p.tags.map((t) => (
                               <span
@@ -242,13 +261,33 @@ export default function Projects() {
         </ul>
 
         <Rise className="mt-10 text-right font-mono text-[10px] uppercase tracking-[0.3em] text-dim">
-          Everything above is live and clickable
+          Everything above is live, self-hosted, and clickable
         </Rise>
+
+        {/* where the three of them actually run */}
+        <div className="mt-24 grid gap-10 border-t border-line pt-8 md:mt-28 md:grid-cols-[1fr_2fr]">
+          <Rise>
+            <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-ember">
+              Infrastructure
+            </span>
+            <p className="mt-6 max-w-sm font-serif text-[1.75rem] leading-[1.35] text-ink md:text-[2.2rem]">
+              All three run on a server in my home, not a hosting plan.
+            </p>
+          </Rise>
+          <Rise delay={0.08} className="flex flex-col gap-3 self-end font-mono text-xs leading-relaxed tracking-wide text-dim">
+            {INFRASTRUCTURE.map(([k, v]) => (
+              <div key={k} className="flex justify-between gap-6 border-b border-line pb-3">
+                <span className="shrink-0 text-ink/50">{k}</span>
+                <span className="text-right text-ink">{v}</span>
+              </div>
+            ))}
+          </Rise>
+        </div>
 
         <div className="mt-28 border-t border-line pt-8 md:mt-36">
           <div className="mb-14 grid gap-4 md:grid-cols-[1fr_2fr] md:items-end">
             <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-ember">
-              Beyond the selected four
+              Beyond the selected three
             </span>
             {/*
               Set in the serif, not the display face. Syne draws its descenders
@@ -278,7 +317,7 @@ export default function Projects() {
                     {item.title}
                   </h3>
                   <span className="shrink-0 font-mono text-[9px] uppercase tracking-[0.2em] text-ink/45">
-                    {String(i + 5).padStart(3, "0")}
+                    {String(i + PROJECTS.length + 1).padStart(3, "0")}
                   </span>
                 </div>
                 <p className="mt-4 max-w-lg font-mono text-sm leading-relaxed text-dim">
